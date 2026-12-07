@@ -1,18 +1,19 @@
 # Tamagotchi Microbit
 
 ## Español
-Proyecto personal de práctica y desarrollo con Python, MicroPython y robótica con BBC micro:bit. El objetivo es construir una mascota virtual con personalidad, emociones, voz y, más adelante, reconocimiento de voz e inteligencia artificial.
+Proyecto personal de práctica y desarrollo con Python y MicroPython en BBC micro:bit, y con C++ en Arduino Uno y pantalla OLED. El objetivo es construir una mascota virtual con personalidad, emociones, voz y, más adelante, reconocimiento de voz e inteligencia artificial.
 
-En este repositorio se publicarán únicamente los programas que haya probado y decidido guardar. Los experimentos de la placa se realizan en el [editor oficial de Python](https://python.microbit.org/).
+Cada programa indica su estado de prueba en sus instrucciones. Los experimentos de la micro:bit se realizan en el [editor oficial de Python](https://python.microbit.org/); los de Arduino, en Arduino IDE.
 
 ## English
-A personal Python, MicroPython and robotics practice and development project using BBC micro:bit. The goal is to build a virtual pet with personality, emotions and speech, eventually adding voice recognition and AI. Only tested and approved programs will be published here.
+A personal practice and development project using Python and MicroPython with BBC micro:bit, plus C++ with Arduino Uno and an OLED display. The goal is to build a virtual pet with personality, emotions and speech, eventually adding voice recognition and AI. The instructions for each program describe its testing status.
 
 ## Русский
-Личный практический проект по разработке с использованием Python, MicroPython и робототехники с BBC micro:bit. Цель — создать виртуального питомца с характером, эмоциями и голосом, а затем добавить распознавание речи и искусственный интеллект. Здесь будут публиковаться только проверенные и одобренные программы.
+Личный практический проект с Python и MicroPython на BBC micro:bit, а также с C++ на Arduino Uno с OLED-дисплеем. Цель — создать виртуального питомца с характером, эмоциями и голосом, а затем добавить распознавание речи и искусственный интеллект. Состояние проверки каждой программы указано в её инструкции.
 
 ## Archivos / Files / Файлы
 
+- [arduino/](arduino/): caritas OLED en C++, con comentarios e instrucciones / OLED faces in C++, with comments and instructions / лица на OLED на C++ с комментариями и инструкциями.
 - [python/](python/): código fuente editable / editable source code / исходный код.
 - [hex/](hex/) (archivos para transferir directamente a la micro:bit por USB) / ready-to-flash files / файлы для загрузки на плату.
 
@@ -60,3 +61,17 @@ python voice_bridge.py
 **EN:** The MP3 is not included; generate it once and play it from memory. Audio comes from the PC speakers. Autonomous fallback and dynamic speech generation are not yet integrated.
 
 **RU:** MP3 не включён в репозиторий: создайте его один раз, затем звук воспроизводится из памяти. Звук идёт через динамики компьютера. Автономный режим и динамический синтез речи пока не интегрированы.
+
+
+## Arduino Uno — Caritas OLED / OLED faces / Лица на OLED
+
+**ES:** Dos programas independientes para Arduino Uno y una pantalla OLED I2C SSD1306 de 128 × 64 píxeles: una primera carita con sonrisa y parpadeo, y una galería automática de 20 expresiones. El código incluye comentarios en español. La primera carita se confirmó en el montaje físico; la galería tiene revisión de escritorio y vista previa, con confirmación física pendiente.
+
+**EN:** Two standalone Arduino Uno sketches for a 128 × 64 SSD1306 I2C OLED: a smiling, blinking face and an automatic gallery of 20 expressions. Code comments are in Spanish. The first face was confirmed on the physical setup; the gallery has desktop checks and a preview, with physical confirmation pending.
+
+**RU:** Две отдельные программы для Arduino Uno и OLED SSD1306 I2C 128 × 64: улыбающееся лицо с морганием и автоматическая галерея из 20 выражений. Комментарии в коде — на испанском. Первое лицо проверено на устройстве; галерея проверена на компьютере и имеет предпросмотр, проверка на устройстве ещё не подтверждена.
+
+- [Primera carita — tamagotchi_caritas.ino](arduino/tamagotchi_caritas/tamagotchi_caritas.ino)
+- [20 expresiones — tamagotchi_expresiones.ino](arduino/tamagotchi_expresiones/tamagotchi_expresiones.ino)
+- [Conexiones, bibliotecas y carga / Wiring and upload / Подключение и загрузка](arduino/README.md)
+
