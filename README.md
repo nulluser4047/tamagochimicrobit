@@ -1,77 +1,98 @@
-# Tamagotchi Microbit
+# Tamagotchi turro
 
-## Español
-Proyecto personal de práctica y desarrollo con Python y MicroPython en BBC micro:bit, y con C++ en Arduino Uno y pantalla OLED. El objetivo es construir una mascota virtual con personalidad, emociones, voz y, más adelante, reconocimiento de voz e inteligencia artificial.
+Estoy aprendiendo a programar construyendo una mascota virtual: un pequeño personaje descarado, con caritas, voz y, más adelante, cuidados y nuevas reacciones. Voy trabajando el código con tutoriales y ayuda de ChatGPT.
 
-Cada programa indica su estado de prueba en sus instrucciones. Los experimentos de la micro:bit se realizan en el [editor oficial de Python](https://python.microbit.org/); los de Arduino, en Arduino IDE.
+Empecé con Python y MicroPython en una BBC micro:bit. Ahora también aprendo **C++ con Arduino Uno y una pantalla OLED**. En este repositorio guardo ese recorrido.
 
-## English
-A personal practice and development project using Python and MicroPython with BBC micro:bit, plus C++ with Arduino Uno and an OLED display. The goal is to build a virtual pet with personality, emotions and speech, eventually adding voice recognition and AI. The instructions for each program describe its testing status.
+## En qué estoy
 
-## Русский
-Личный практический проект с Python и MicroPython на BBC micro:bit, а также с C++ на Arduino Uno с OLED-дисплеем. Цель — создать виртуального питомца с характером, эмоциями и голосом, а затем добавить распознавание речи и искусственный интеллект. Состояние проверки каждой программы указано в её инструкции.
+| Programa | Qué hace | Cómo voy |
+| --- | --- | --- |
+| My First Baby Words, micro:bit | Despierta, saluda, espera que lo agite, se despide y vuelve a dormir. | Lo probé en la placa. |
+| Angry Tamagotchi, micro:bit y Windows | Se enoja al agitarlo y activa una frase por los parlantes de la computadora. | Lo probé el 28 de noviembre de 2026. |
+| Primera carita, Arduino | Dibuja una sonrisa y programa un parpadeo. | Ya vi la carita en mi OLED. |
+| Galería de veinte expresiones, Arduino | Recorre las caritas y vuelve a empezar. | Tengo el código y la vista previa; me falta probar la secuencia completa en la placa. |
 
-## Archivos / Files / Файлы
+## Archivos
 
-- [arduino/](arduino/): caritas OLED en C++, con comentarios e instrucciones / OLED faces in C++, with comments and instructions / лица на OLED на C++ с комментариями и инструкциями.
-- [python/](python/): código fuente editable / editable source code / исходный код.
-- [hex/](hex/) (archivos para transferir directamente a la micro:bit por USB) / ready-to-flash files / файлы для загрузки на плату.
+- [Arduino y OLED](arduino/): los dos programas en C++ y las conexiones.
+- [Python y MicroPython](python/): los programas de micro:bit y el puente de voz para Windows.
+- [Archivos HEX](hex/): los programas listos para cargar en la micro:bit.
+- [Sensores](docs/sensores.md): lo que estoy mirando para las próximas funciones.
 
-### 01 — My First Baby Words
+## Arduino y OLED
 
-El robot despierta, bosteza, saluda, pide que lo agiten, muestra una cara divertida, se despide y vuelve a dormir. Código Python probado y aprobado; [archivo HEX disponible](hex/1.myfirtsbabywords.hex).
+Conecté una OLED I2C de 128 × 64 píxeles a mi Arduino Uno y conseguí mostrar la primera carita. Estoy estudiando las coordenadas y las funciones de dibujo para cambiar ojos, boca y expresiones.
 
+Guardo cada programa en una carpeta con su mismo nombre y lo abro en Arduino IDE. Cargo uno por vez.
 
-### 02 — Angry Tamagotchi / Tamagotchi enojado / Сердитый тамагочи
+- [Primera carita](arduino/tamagotchi_caritas/tamagotchi_caritas.ino)
+- [Veinte expresiones](arduino/tamagotchi_expresiones/tamagotchi_expresiones.ino)
+- [Conexiones y carga](arduino/README.md)
 
-**ES:** La micro:bit comienza con una cara feliz. Al agitarla muestra una cara de enojo que permanece hasta reiniciar la placa y envía `SHAKE` por USB. El programa de Windows recibe el mensaje y reproduce una frase rioplatense precargada mediante Pygame, sin abrir un reproductor externo. Prueba física aprobada el 28/11/2026; respuesta percibida como inmediata, sin medición instrumental.
+Quiero que las expresiones respondan a botones, sensores y cuidados. Por ahora los programas de Arduino muestran las caritas; la voz que ya probé pertenece al montaje de micro:bit con Windows.
 
-**EN:** The micro:bit starts with a happy face. Shaking it displays a persistent angry face until reset and sends `SHAKE` over USB. The Windows program receives the event and plays a preloaded Rioplatense Spanish voice clip through Pygame, without launching an external player. Physical test passed on 28 November 2026; perceived immediate response, not benchmarked.
+## Primeras palabras con micro:bit
 
-**RU:** При запуске micro:bit показывает счастливое лицо. При встряхивании появляется сердитое лицо, которое сохраняется до перезапуска платы, а по USB отправляется сообщение `SHAKE`. Программа Windows воспроизводит заранее загруженную реплику на испанском языке с помощью Pygame без внешнего проигрывателя. Проверено 28.11.2026; отклик воспринимается как мгновенный, точные измерения не проводились.
+En My First Baby Words hice un ciclo de sueño, bostezo, saludo, agitación y despedida. Usé el sintetizador `speech` de la placa y elegí los ajustes que más me gustaron para la voz.
 
-- [MicroPython — 02_angry_tamagotchi.py](python/02_angry_tamagotchi.py)
-- [Windows Python — voice_bridge.py](python/voice_bridge.py)
-- [HEX — 02_angry_tamagotchi.hex](hex/02_angry_tamagotchi.hex): archivo listo para transferir a la placa / ready-to-flash file / файл для загрузки на плату.
+Trabajo estos programas en el [editor de Python para micro:bit](https://python.microbit.org/).
 
-#### Uso / Usage / Использование
+- [Código de My First Baby Words](python/01_my_first_baby_words.py)
+- [HEX de My First Baby Words](hex/1.myfirtsbabywords.hex)
 
-1. Cargar el programa MicroPython en la placa desde el editor oficial, o transferir su [HEX](hex/02_angry_tamagotchi.hex). / Flash the MicroPython program or its HEX. / Загрузите программу MicroPython или её HEX-файл.
-2. Conectar la micro:bit por USB a Windows. Instalar las dependencias y comprobar el puerto serie. / Connect the board to Windows via USB, install dependencies and check the serial port. / Подключите плату к Windows по USB, установите зависимости и проверьте последовательный порт.
+## Voz con micro:bit y Windows
+
+Después quise una voz rioplatense más natural. Con `02_angry_tamagotchi.py`, la micro:bit empieza con cara feliz. Cuando la agito, queda enojada hasta que la reinicio y envía `SHAKE` por USB.
+
+En la computadora ejecuto `voice_bridge.py`: recibe ese mensaje y reproduce `argentina.mp3` con Pygame. Al principio el reproductor externo tardaba en abrirse. Al cargar el audio en memoria antes de usarlo, la respuesta me pareció inmediata.
+
+- [Código de la micro:bit](python/02_angry_tamagotchi.py)
+- [Puente de voz para Windows](python/voice_bridge.py)
+- [HEX de Angry Tamagotchi](hex/02_angry_tamagotchi.hex)
+
+### Cómo vuelvo a ponerlo en marcha
+
+1. Cargo el programa de micro:bit desde el editor o copio el HEX a la unidad `MICROBIT`.
+2. Conecto la placa a Windows e instalo las bibliotecas de la computadora:
 
 ```powershell
 python -m pip install pyserial pygame edge-tts
 python -m serial.tools.list_ports
 ```
 
-3. En la carpeta que contiene `voice_bridge.py`, generar el MP3 de prueba (requiere internet). / In the directory containing `voice_bridge.py`, generate the test MP3 (internet required). / В папке с `voice_bridge.py` создайте тестовый MP3 (нужен интернет).
+3. Genero el MP3 en la misma carpeta que `voice_bridge.py`. Uso la voz y los ajustes que elegí; esta generación necesita internet:
 
 ```powershell
 python -m edge_tts --voice es-AR-TomasNeural --pitch=+35Hz --rate=+15% --text "Bo, ¿qué carajo hacés? Dejá de sacudirme, animal." --write-media argentina.mp3
 ```
 
-4. Cambiar `COM12` en el código si Windows asigna otro puerto; cerrar cualquier monitor serial antes de ejecutar. / Change `COM12` if necessary; close any serial monitor before running. / При необходимости замените `COM12` и закройте монитор последовательного порта.
+4. Reviso el puerto de mi micro:bit y, si cambió, reemplazo `COM12` en el archivo. Cierro el monitor serie y ejecuto:
 
 ```powershell
 python voice_bridge.py
 ```
 
-**ES:** El MP3 no se incluye en el repositorio. Se genera una vez y se reproduce desde la memoria. La voz sale por los parlantes de la computadora; esta versión todavía no integra el modo autónomo ni genera frases nuevas durante la interacción.
+Genero el audio antes de la interacción; el MP3 no está incluido en el repositorio. La voz sale por la computadora. Más adelante quiero trabajar en nuevas frases y en alternar con la voz de la placa.
 
-**EN:** The MP3 is not included; generate it once and play it from memory. Audio comes from the PC speakers. Autonomous fallback and dynamic speech generation are not yet integrated.
+`COM12` fue el puerto de aquella prueba con micro:bit. Para el primer montaje de Arduino usé `COM3`. Reviso el número cuando conecto cada placa.
 
-**RU:** MP3 не включён в репозиторий: создайте его один раз, затем звук воспроизводится из памяти. Звук идёт через динамики компьютера. Автономный режим и динамический синтез речи пока не интегрированы.
+## Sensores para las próximas funciones
 
+Estoy comparando sensores para movimiento, toque, luz, gestos y distancia. También encontré un kit de 45 módulos. Dejé las funciones de cada uno, la ficha del TTP223 y las dudas sobre el kit en [los apuntes de sensores](docs/sensores.md).
 
-## Arduino Uno — Caritas OLED / OLED faces / Лица на OLED
+## English
 
-**ES:** Dos programas independientes para Arduino Uno y una pantalla OLED I2C SSD1306 de 128 × 64 píxeles: una primera carita con sonrisa y parpadeo, y una galería automática de 20 expresiones. El código incluye comentarios en español. La primera carita se confirmó en el montaje físico; la galería tiene revisión de escritorio y vista previa, con confirmación física pendiente.
+I am learning programming by building a virtual pet with personality, expressions and speech, using tutorials and help from ChatGPT. I started with Python and MicroPython on a BBC micro:bit and now also learn C++ with Arduino Uno and an OLED.
 
-**EN:** Two standalone Arduino Uno sketches for a 128 × 64 SSD1306 I2C OLED: a smiling, blinking face and an automatic gallery of 20 expressions. Code comments are in Spanish. The first face was confirmed on the physical setup; the gallery has desktop checks and a preview, with physical confirmation pending.
+I tested the micro:bit programs, including the Windows voice response. I have also seen the first face on my Arduino display. I still need to test the complete twenty-expression gallery on the board, then work on controls and sensors.
 
-**RU:** Две отдельные программы для Arduino Uno и OLED SSD1306 I2C 128 × 64: улыбающееся лицо с морганием и автоматическая галерея из 20 выражений. Комментарии в коде — на испанском. Первое лицо проверено на устройстве; галерея проверена на компьютере и имеет предпросмотр, проверка на устройстве ещё не подтверждена.
+For the voice test, I generate `argentina.mp3` beside `voice_bridge.py`, check the serial port and run the bridge on Windows. Audio plays through my computer speakers.
 
-- [Primera carita — tamagotchi_caritas.ino](arduino/tamagotchi_caritas/tamagotchi_caritas.ino)
-- [20 expresiones — tamagotchi_expresiones.ino](arduino/tamagotchi_expresiones/tamagotchi_expresiones.ino)
-- [Conexiones, bibliotecas y carga / Wiring and upload / Подключение и загрузка](arduino/README.md)
+## Русский
 
+Я учусь программировать, создавая виртуального питомца с характером, выражениями лица и голосом. Я пользуюсь учебными материалами и помощью ChatGPT. Я начала с Python и MicroPython на BBC micro:bit, а теперь также изучаю C++ с Arduino Uno и OLED-дисплеем.
+
+Я проверила программы micro:bit, в том числе голосовую реакцию через Windows. Первое лицо на OLED с Arduino я уже увидела. Теперь хочу проверить полную галерею из двадцати выражений на плате, а затем добавить управление и датчики.
+
+Для голосовой проверки я создаю `argentina.mp3` рядом с `voice_bridge.py`, проверяю последовательный порт и запускаю программу-мост в Windows. Звук идёт через динамики компьютера.

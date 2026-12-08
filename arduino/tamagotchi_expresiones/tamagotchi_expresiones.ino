@@ -3,14 +3,14 @@
   Recorre todas las expresiones automaticamente y vuelve a empezar.
   Solo muestra dibujos: no necesita botones ni reproduce sonidos.
 
-  Usa el mismo montaje que ya funciono:
+  Uso el mismo montaje en el que ya vi la primera carita:
     OLED GND -> Arduino GND
-    OLED VCC -> Arduino 5V (tu modulo admite 3,3 a 5 V)
+    OLED VCC -> Arduino 5V (mi modulo esta anunciado para 3,3 a 5 V)
     OLED SCL -> Arduino A5
     OLED SDA -> Arduino A4
 
   Placa seleccionada en Arduino IDE: Arduino Uno.
-  Puerto utilizado en tu primera prueba: COM3.
+  Puerto utilizado en mi primera prueba: COM3; puede cambiar.
   Bibliotecas: Adafruit SSD1306 y Adafruit GFX Library.
 
   Los comentarios que empiezan con // explican el codigo.
@@ -30,9 +30,9 @@
 
 #include <Wire.h>              // Permite enviar datos por I2C.
 #include <Adafruit_GFX.h>      // Proporciona las herramientas de dibujo.
-#include <Adafruit_SSD1306.h>  // Controla la pantalla OLED que ya probaste.
+#include <Adafruit_SSD1306.h>  // Controla la OLED que utilice en mi primer montaje.
 
-// CAMBIA ESTE NUMERO si queres ver cada expresion durante mas tiempo.
+// Cambio este numero si quiero ver cada expresion durante mas tiempo.
 // Los tiempos estan en milisegundos: 1000 ms = 1 segundo.
 const uint16_t FACE_TIME_MS = 2500;  // Cada carita permanece 2,5 segundos.
 const uint16_t BLINK_TIME_MS = 120;  // Pausa con los ojos cerrados entre caras.
@@ -319,7 +319,7 @@ void drawExpression(uint8_t expression) {
       break;
   }
 
-  screen.display();  // Envia a la OLED todo lo que acabamos de dibujar.
+  screen.display();  // Envia a la OLED todo lo que dibuje.
 }
 
 bool respondsAt(uint8_t address) {
@@ -345,7 +345,7 @@ void setup() {
   Serial.begin(9600);           // Prepara mensajes para el monitor serie.
   Wire.begin();                 // Inicia la comunicacion I2C.
 
-  uint8_t address = 0;  // Cero representa que todavia no encontramos la OLED.
+  uint8_t address = 0;  // Cero representa que todavia no encontre la OLED.
   if (respondsAt(0x3C)) {
     address = 0x3C;     // Usa esta direccion si la pantalla responde aqui.
   } else if (respondsAt(0x3D)) {

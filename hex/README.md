@@ -1,11 +1,20 @@
-# HEX (archivos para transferir directamente a la micro:bit)
+# Programas para cargar en la micro:bit
 
-Archivos listos para transferir directamente a la micro:bit: descargar el archivo `.hex`, conectar la placa por USB y copiarlo a la unidad `MICROBIT`.
+Descargo el archivo `.hex`, conecto la micro:bit por USB y lo copio a la unidad `MICROBIT`.
 
-Download the `.hex` file and copy it directly to the `MICROBIT` USB drive.
+| Archivo | Programa |
+| --- | --- |
+| [1.myfirtsbabywords.hex](1.myfirtsbabywords.hex) | My First Baby Words: sueño, saludo, agitación y despedida con la voz de la placa. |
+| [02_angry_tamagotchi.hex](02_angry_tamagotchi.hex) | Cara de enojo y mensaje `SHAKE` por USB. |
 
-Скачайте файл `.hex` и скопируйте его на USB-диск `MICROBIT`.
+Para escuchar la respuesta de voz natural también ejecuto [voice_bridge.py](../python/voice_bridge.py) en Windows, con el MP3 preparado. Dejé los pasos en [Voz con micro:bit y Windows](../README.md#voz-con-microbit-y-windows).
 
-- [01 — My First Baby Words](1.myfirtsbabywords.hex)
+Para Arduino uso los `.ino` de [la carpeta arduino/](../arduino/) y los cargo desde Arduino IDE.
 
-- [02 — Angry Tamagotchi](02_angry_tamagotchi.hex) — requiere el puente de voz en Windows para reproducir audio / requires the Windows voice bridge for audio / для звука требуется программа Windows.
+## English
+
+I download the selected `.hex` file and copy it to the `MICROBIT` USB drive. For the Angry Tamagotchi voice response, I also run the Windows voice bridge with its MP3.
+
+## Русский
+
+Я скачиваю выбранный файл `.hex` и копирую его на USB-диск `MICROBIT`. Для голосовой реакции Angry Tamagotchi я также запускаю программу-мост в Windows с подготовленным MP3.

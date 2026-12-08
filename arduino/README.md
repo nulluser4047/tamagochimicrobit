@@ -1,85 +1,93 @@
-# Caritas del Tamagotchi con Arduino Uno
+# Arduino y pantalla OLED
 
-Dos programas en **C++ para Arduino**, con comentarios en español para estudiar qué hace cada parte. Los archivos `.ino` se abren en Arduino IDE. Los programas de micro:bit siguen en [python/](../python/).
+Estoy aprendiendo C++ con estos dos programas del Tamagotchi. Trabajo el código con tutoriales y ayuda de ChatGPT, y uso los comentarios para entender cómo se forman las caritas.
 
-## Elegir un programa
+## Programas
 
-| Programa | Qué muestra | Estado de prueba |
+| Archivo | Qué hace | Mi prueba |
 | --- | --- | --- |
-| [tamagotchi_caritas.ino](tamagotchi_caritas/tamagotchi_caritas.ino) | Una carita sonriente que parpadea. | Carita visible confirmada en el montaje físico. |
-| [tamagotchi_expresiones.ino](tamagotchi_expresiones/tamagotchi_expresiones.ino) | Una secuencia automática de 20 expresiones que vuelve a empezar. | Revisión de escritorio y vista previa; confirmación física pendiente. |
+| [tamagotchi_caritas.ino](tamagotchi_caritas/tamagotchi_caritas.ino) | Dibuja una sonrisa y un parpadeo. | Ya conseguí mostrar la primera carita en mi OLED. |
+| [tamagotchi_expresiones.ino](tamagotchi_expresiones/tamagotchi_expresiones.ino) | Recorre veinte expresiones y vuelve a empezar. | Tengo la vista previa; todavía quiero probar la secuencia completa en la placa. |
 
-Cada programa está en una carpeta con su mismo nombre, como requiere Arduino IDE. Se carga **uno por vez**: subir el otro reemplaza el programa que ejecuta la placa, pero los dos archivos quedan guardados en el repositorio.
+Abro los archivos `.ino` en Arduino IDE y cargo uno por vez. Si subo el otro, cambia el programa de la placa; los dos archivos siguen guardados acá.
 
-## Componentes y conexiones
+## Conexiones
 
-- Arduino Uno R3 compatible y cable USB de datos.
-- Pantalla OLED I2C SSD1306, de **128 × 64 píxeles**, con cuatro pines: GND, VCC, SCL y SDA.
-- Cuatro cables Dupont con una punta hembra para la pantalla y otra macho para el Arduino.
+Utilicé un Arduino Uno R3 compatible, una OLED I2C de 128 × 64 píxeles, cuatro cables Dupont hembra–macho y el cable USB. El código usa Adafruit SSD1306.
 
-El módulo utilizado está anunciado para alimentación de **3,3 a 5 V** y como compatible con Uno R3. El cableado de esta guía corresponde a ese módulo; otro modelo puede tener distintos requisitos.
+La publicación de mi pantalla indica alimentación de 3,3 a 5 V y compatibilidad con R3. Estas conexiones corresponden a ese módulo. Si cambio de pantalla, reviso sus requisitos.
 
-**Desconectá el USB antes de mover los cables.** Usá los nombres impresos en las placas para identificar cada pin.
+**Desconecto el USB antes de mover cables.**
 
-| Pin de la pantalla OLED | Pin del Arduino Uno | Para qué sirve |
+| OLED | Arduino Uno | Función |
 | --- | --- | --- |
-| GND | GND | Referencia eléctrica común. |
-| VCC | 5V | Alimentación del módulo usado en este montaje. |
-| SCL | A5 | Señal de reloj de la comunicación I2C. |
-| SDA | A4 | Datos que forman la imagen. |
+| GND | GND | Referencia común. |
+| VCC | 5V | Alimentación de mi módulo. |
+| SCL | A5 | Reloj de I2C. |
+| SDA | A4 | Datos de I2C. |
 
-Para este montaje se alimenta el Arduino desde el USB; no hace falta el módulo de alimentación de la protoboard.
+En mi montaje usé rojo para GND, azul fino para VCC, marrón para SCL y verde para SDA. Para repetirlo sigo los nombres impresos junto a los pines; puedo usar otros colores.
 
-## Abrir y cargar desde Arduino IDE
+Alimento el Uno por USB. Las caritas se ejecutan en el Arduino una vez cargadas.
 
-1. En la página principal del repositorio, elegí **Code → Download ZIP** y extraé el ZIP para conservar las carpetas.
-2. En Arduino IDE, abrí **File / Archivo → Open / Abrir** y seleccioná uno de los dos archivos `.ino` de la carpeta `arduino/`.
-3. Abrí el **Library Manager / Gestor de bibliotecas** e instalá **Adafruit SSD1306** y **Adafruit GFX Library**. Si se ofrece instalar dependencias, elegí **Install All / Instalar todas**. `Wire` viene con el paquete de la placa.
-4. Seleccioná **Arduino Uno**, del paquete **Arduino AVR Boards**. Si el paquete falta, instalalo desde **Boards Manager / Gestor de placas**.
-5. Con el cableado revisado, conectá el Arduino a la computadora por USB y seleccioná su puerto. En el primer montaje fue **COM3**; el número puede cambiar entre computadoras o conexiones.
-6. Pulsá la flecha **Upload / Subir →** y esperá el mensaje de carga terminada. El botón **Verify / Verificar ✓** comprueba la compilación, pero no envía el programa a la placa.
-7. La secuencia comienza automáticamente al terminar la carga y vuelve a comenzar al reiniciar o encender la placa.
+## Abrir y cargar un programa
 
-Si la pantalla sigue negra, comprobá que se cargó el archivo elegido y revisá el cableado con el USB desconectado. Los dos programas buscan el módulo en las direcciones I2C `0x3C` y `0x3D`. Los mensajes de diagnóstico se leen en el **Monitor serie a 9600 baudios**. Si no detectan la pantalla o no pueden reservar su memoria, el LED integrado parpadea como aviso.
+1. Descargo el repositorio con **Code → Download ZIP** y extraigo el ZIP.
+2. En Arduino IDE abro **File / Archivo → Open / Abrir** y elijo el `.ino`.
+3. En el gestor de bibliotecas instalo **Adafruit SSD1306** y **Adafruit GFX Library**, con sus dependencias. `Wire` viene con el paquete de la placa.
+4. Selecciono **Arduino Uno**, del paquete **Arduino AVR Boards**.
+5. Conecto el USB y selecciono el puerto de la placa. En mi primera conexión fue **COM3**.
+6. Pulso **Upload / Subir** y espero a que termine. Con **Verify / Verificar** solo compruebo la compilación.
 
-## Galería de 20 expresiones
+Los archivos están dentro de carpetas con el mismo nombre para abrirlos en Arduino IDE.
 
-![Vista previa de las 20 expresiones](assets/vista-previa-20-caritas.png)
+## Veinte expresiones
 
-La imagen es una vista previa generada a partir de las instrucciones de dibujo; no es una fotografía de la pantalla. Los nombres sirven como referencia y no aparecen en la OLED.
+![Vista previa de las veinte expresiones](assets/vista-previa-20-caritas.png)
 
-La secuencia incluye contento, muy feliz, riéndose, guiño, sorpresa, mirada a la izquierda, mirada a la derecha, curiosidad, timidez, enamorado, beso, confusión, lengua afuera, enojo, furia, tristeza, llanto, sueño, dormido y mareo. Solo muestra caritas: no requiere botones ni reproduce sonidos.
+Esta imagen me sirve para estudiar los dibujos antes de probarlos en la OLED. Los nombres son referencias de la lámina; no aparecen en la pantalla.
 
-Cada expresión dura 2,5 segundos y entre ellas se muestra un parpadeo de 120 milisegundos. Para cambiar esos tiempos, buscá estas líneas al principio de `tamagotchi_expresiones.ino`:
+La galería incluye contento, muy feliz, riéndose, guiño, sorpresa, miradas a izquierda y derecha, curiosidad, timidez, enamorado, beso, confusión, lengua afuera, enojo, furia, tristeza, llanto, sueño, dormido y mareo.
+
+Para cambiar los tiempos modifico estas constantes y vuelvo a subir el programa:
 
 ```cpp
-const uint16_t FACE_TIME_MS = 2500;  // Tiempo de cada carita: 2,5 segundos.
-const uint16_t BLINK_TIME_MS = 120;  // Tiempo del parpadeo entre expresiones.
+const uint16_t FACE_TIME_MS = 2500;  // Cada carita permanece 2,5 segundos.
+const uint16_t BLINK_TIME_MS = 120;  // Pausa con los ojos cerrados entre caras.
 ```
 
-Los tiempos están en milisegundos: **1000 ms = 1 segundo**. Después de modificar el archivo hay que volver a subirlo al Arduino.
+Los tiempos están en milisegundos: **1000 ms = 1 segundo**.
 
 ## Leer el código
 
-- `setup()` prepara la comunicación y la pantalla una vez al encender la placa.
-- `loop()` repite la animación mientras la placa tenga alimentación.
-- `screen.clearDisplay()` limpia el dibujo en memoria.
-- Las funciones de dibujo forman ojos y boca con líneas, rectángulos, círculos y curvas.
-- `screen.display()` envía el dibujo completo a la pantalla.
-- `delay(...)` mantiene la imagen durante el tiempo indicado.
-- Los textos que comienzan con `//` y los bloques `/* ... */` son comentarios para leer; no se muestran en la pantalla.
+En `setup()` preparo I2C y la pantalla. En `loop()` repito la animación. Con `clearDisplay()` limpio el dibujo en memoria, uso las figuras para formar ojos y boca, y con `display()` envío la imagen a la OLED. `delay(...)` mantiene cada dibujo durante el tiempo indicado.
 
-La galería también incluye un pequeño glosario al comienzo del archivo y comentarios junto a las funciones y expresiones.
+En los comentarios dejé un glosario y explicaciones de las funciones. Mi próxima práctica será cambiar una expresión y comparar el resultado en la pantalla.
 
-## Alcance de la revisión
+## Si la pantalla sigue negra
 
-La primera carita fue confirmada por la autora en el Arduino y la OLED. Para la galería se revisaron la sintaxis con un compilador C++ de escritorio y un adaptador de las funciones de dibujo, y las 20 expresiones de la vista previa. Esa revisión no sustituye la compilación para el Uno ni la prueba en la pantalla real; su confirmación física queda pendiente.
+Reviso que haya cargado el archivo correcto, la placa y el puerto seleccionados. Para ver los mensajes abro el **Monitor serie a 9600 baudios**. El programa busca la OLED en `0x3C` y `0x3D`; si no la detecta o no consigue reservar memoria, hace parpadear el LED integrado.
+
+Para revisar los pines desconecto primero el USB y comparo las etiquetas GND, VCC, SCL y SDA con la tabla.
+
+## Lo que quiero agregar
+
+Quiero pasar de una galería automática a expresiones que respondan a controles, sensores y cuidados. Estoy comparando componentes en [los apuntes de sensores](../docs/sensores.md).
+
+La voz que ya probé pertenece a [micro:bit y Windows](../README.md#voz-con-microbit-y-windows). Todavía tengo que trabajar esa conexión para Arduino.
 
 ## English
 
-Open one sketch at a time in Arduino IDE. Select **Arduino Uno**, install **Adafruit SSD1306** and **Adafruit GFX Library** with dependencies, select the USB serial port and upload. For the rated 3.3–5 V module used here: GND → GND, VCC → 5V, SCL → A5, SDA → A4. Disconnect USB before rewiring. The first face is hardware-confirmed; the 20-expression gallery has desktop checks and a preview, with hardware confirmation pending.
+I open one sketch in Arduino IDE, select **Arduino Uno**, install **Adafruit SSD1306** and **Adafruit GFX Library** with dependencies, select the serial port and upload.
+
+For my OLED module, advertised for 3.3–5 V and Uno R3, I connect GND → GND, VCC → 5V, SCL → A5 and SDA → A4. I disconnect USB before rewiring.
+
+I have seen the first face on the display and still want to test the complete twenty-expression gallery. I study the C++ code using its Spanish comments, tutorials and help from ChatGPT.
 
 ## Русский
 
-Откройте одну программу в Arduino IDE, выберите **Arduino Uno**, установите **Adafruit SSD1306** и **Adafruit GFX Library** с зависимостями, выберите USB-порт и загрузите программу. Для использованного модуля с питанием 3,3–5 В: GND → GND, VCC → 5V, SCL → A5, SDA → A4. Перед изменением подключения отключите USB. Первое лицо проверено на устройстве; галерея из 20 выражений проверена на компьютере и имеет предпросмотр, проверка на устройстве ещё не подтверждена.
+Я открываю одну программу в Arduino IDE, выбираю **Arduino Uno**, устанавливаю **Adafruit SSD1306** и **Adafruit GFX Library** с зависимостями, выбираю порт и загружаю программу.
 
+Для своего OLED-модуля, заявленного для питания 3,3–5 В и Uno R3, я подключаю GND → GND, VCC → 5V, SCL → A5 и SDA → A4. Перед изменением подключения отключаю USB.
+
+Первое лицо я уже увидела на дисплее. Теперь хочу проверить полную галерею из двадцати выражений. Я изучаю C++ по комментариям на испанском, учебным материалам и с помощью ChatGPT.

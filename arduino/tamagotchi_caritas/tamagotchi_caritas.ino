@@ -1,13 +1,13 @@
 /*
-  Primera carita del Tamagotchi: sonrisa y parpadeo.
+  Tamagotchi: sonrisa y parpadeo en la OLED.
   Placa: Arduino Uno compatible.
   Pantalla: OLED I2C SSD1306, 128 x 64 pixeles.
 
-  Montaje utilizado: modulo OLED anunciado para 3,3 a 5 V y
+  Mi montaje: modulo OLED anunciado para 3,3 a 5 V y
   compatible con Arduino Uno R3.
-  Hacer el cableado con el USB desconectado.
+  Hago el cableado con el USB desconectado.
 
-  Conexiones del montaje probado:
+  Conexiones de mi montaje probado:
     OLED GND -> Arduino GND
     OLED SDA -> Arduino A4
     OLED SCL -> Arduino A5
@@ -18,7 +18,6 @@
 
   Este programa comprueba las direcciones 0x3C y 0x3D.
   El monitor serie utiliza 9600 baudios para mostrar los mensajes.
-  Primera carita visible confirmada en la placa y en la pantalla recibidas.
 */
 
 #include <Wire.h>               // Comunicacion I2C.

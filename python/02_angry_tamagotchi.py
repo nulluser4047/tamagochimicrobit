@@ -1,10 +1,10 @@
 from microbit import *
 
-# Comienza con cara feliz
+# Muestro una cara feliz al iniciar
 display.show(Image.HAPPY)
 
 while True:
-    # Detectar si lo sacuden
+    # Detecto si agito la placa
     if accelerometer.was_gesture("shake"):
         display.show(Image.ANGRY)
         print("SHAKE")

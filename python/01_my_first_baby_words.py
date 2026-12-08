@@ -1,7 +1,7 @@
 from microbit import *
 import speech
 
-# Configuración de la voz 2
+# Uso la configuración que elegí como voz 2
 def say(text):
     speech.say(text, pitch=35, speed=80,
                mouth=140, throat=100)
@@ -34,21 +34,21 @@ say("Yaaaawn")
 sleep(1000)
 
 
-# 3. Nos saluda
+# 3. Me saluda
 display.show(Image.HAPPY)
 display.scroll("HELLO HUMAN", delay=120)
 say("Hello human")
 sleep(1000)
 
 
-# 4. Nos pide que lo agitemos
+# 4. Me pide que lo agite
 say("Shake me")
 display.scroll("SHAKE ME", delay=120)
 
-# Descartamos movimientos anteriores
+# Descarto movimientos anteriores
 accelerometer.was_gesture("shake")
 
-# Espera hasta que lo agitemos
+# Espero hasta agitar la placa
 while not accelerometer.was_gesture("shake"):
     sleep(50)
 
